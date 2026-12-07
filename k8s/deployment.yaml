@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: timeless-treasure
+  namespace: timeless-treasure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: timeless-treasure
+  template:
+    metadata:
+      labels:
+        app: timeless-treasure
+    spec:
+      containers:
+        - name: django
+          image: 658469473117.dkr.ecr.ap-south-1.amazonaws.com/timeless_treasure:v1
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: timeless-secret
+                  key: SECRET_KEY
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          startupProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 30
+
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 10
+
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 20

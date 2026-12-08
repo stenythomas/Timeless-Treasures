@@ -23,7 +23,7 @@ spec:
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
-                  name: timeless-treasure
+                  name: timeless-secret
                   key: SECRET_KEY
 
           resources:

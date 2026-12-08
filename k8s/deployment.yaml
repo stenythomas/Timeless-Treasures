@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: django
-          image: 658469473117.dkr.ecr.ap-south-1.amazonaws.com/timeless_treasure:v1
+          image: 658469473117.dkr.ecr.ap-south-1.amazonaws.com/timeless_treasure:1
           ports:
             - containerPort: 8000
 
